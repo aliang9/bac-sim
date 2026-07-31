@@ -1,0 +1,16 @@
+{
+  "$comment": "The Super 6 side bet, kept in the registry mostly as a demonstration that the solver will price anything you hand it, including things you should not bet on.",
+  "bets": [
+    {
+      "id": "super6",
+      "name": "Super 6",
+      "cjk": "幸運六",
+      "group": "side",
+      "note": "Banker wins with a total of 6, paying 12 to 1. The worst-priced wager in the registry and, by some distance, the easiest to explain.",
+      "tiers": [
+        { "label": "Banker wins with 6", "when": { "winner": "banker", "bankerTotal": 6 }, "payout": 12 },
+        { "label": "Anything else", "when": {}, "payout": -1 }
+      ]
+    }
+  ]
+}

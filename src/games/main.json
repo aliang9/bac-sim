@@ -1,0 +1,45 @@
+{
+  "$comment": "Commission baccarat: the classical game. Banker pays 19:20 because the drawing rules favour it; the commission is the casino taking that advantage back and then some.",
+  "bets": [
+    {
+      "id": "banker",
+      "name": "Banker",
+      "cjk": "莊",
+      "group": "main",
+      "slot": "banker",
+      "note": "5% commission on wins. The lowest-edge bet in the game and the one nobody remembers the exact number for.",
+      "published": 0.010579,
+      "tiers": [
+        { "label": "Banker wins", "when": { "winner": "banker" }, "payout": 0.95 },
+        { "label": "Tie — push", "when": { "winner": "tie" }, "payout": 0 },
+        { "label": "Player wins", "when": {}, "payout": -1 }
+      ]
+    },
+    {
+      "id": "player",
+      "name": "Player",
+      "cjk": "閒",
+      "group": "main",
+      "slot": "player",
+      "note": "Even money, no commission, and 18 basis points worse than the banker for it.",
+      "published": 0.012351,
+      "tiers": [
+        { "label": "Player wins", "when": { "winner": "player" }, "payout": 1 },
+        { "label": "Tie — push", "when": { "winner": "tie" }, "payout": 0 },
+        { "label": "Banker wins", "when": {}, "payout": -1 }
+      ]
+    },
+    {
+      "id": "tie",
+      "name": "Tie",
+      "cjk": "和",
+      "group": "side",
+      "note": "Pays 8 to 1 on an event that happens about once in ten and a half hands. The arithmetic is not close.",
+      "published": 0.143596,
+      "tiers": [
+        { "label": "Tie", "when": { "winner": "tie" }, "payout": 8 },
+        { "label": "No tie", "when": {}, "payout": -1 }
+      ]
+    }
+  ]
+}

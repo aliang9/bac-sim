@@ -1,0 +1,43 @@
+{
+  "$comment": "Dragon Bonus. Pays on the margin of victory, so it rewards exactly the blowout hands that feel like the game working. Note the two sides are priced four hundred basis points apart — the same wager, wildly different bet, because the banker's drawing advantage comes from small margins.",
+  "bets": [
+    {
+      "id": "dragon_bonus_player",
+      "name": "Dragon Bonus — Player",
+      "short": "D. Bonus 閒",
+      "group": "side",
+      "note": "Natural win pays 1:1, natural tie pushes, otherwise pays on the margin from 4 up to 9.",
+      "published": 0.0265,
+      "tiers": [
+        { "label": "Natural win", "when": { "winner": "player", "playerNatural": true }, "payout": 1 },
+        { "label": "Natural tie — push", "when": { "winner": "tie", "anyNatural": true }, "payout": 0 },
+        { "label": "Win by 9", "when": { "anyNatural": false, "playerMargin": 9 }, "payout": 30 },
+        { "label": "Win by 8", "when": { "anyNatural": false, "playerMargin": 8 }, "payout": 10 },
+        { "label": "Win by 7", "when": { "anyNatural": false, "playerMargin": 7 }, "payout": 6 },
+        { "label": "Win by 6", "when": { "anyNatural": false, "playerMargin": 6 }, "payout": 4 },
+        { "label": "Win by 5", "when": { "anyNatural": false, "playerMargin": 5 }, "payout": 2 },
+        { "label": "Win by 4", "when": { "anyNatural": false, "playerMargin": 4 }, "payout": 1 },
+        { "label": "Anything else", "when": {}, "payout": -1 }
+      ]
+    },
+    {
+      "id": "dragon_bonus_banker",
+      "name": "Dragon Bonus — Banker",
+      "short": "D. Bonus 莊",
+      "group": "side",
+      "note": "Identical paytable, three and a half times the house edge. The banker wins more often but by less.",
+      "published": 0.0937,
+      "tiers": [
+        { "label": "Natural win", "when": { "winner": "banker", "bankerNatural": true }, "payout": 1 },
+        { "label": "Natural tie — push", "when": { "winner": "tie", "anyNatural": true }, "payout": 0 },
+        { "label": "Win by 9", "when": { "anyNatural": false, "bankerMargin": 9 }, "payout": 30 },
+        { "label": "Win by 8", "when": { "anyNatural": false, "bankerMargin": 8 }, "payout": 10 },
+        { "label": "Win by 7", "when": { "anyNatural": false, "bankerMargin": 7 }, "payout": 6 },
+        { "label": "Win by 6", "when": { "anyNatural": false, "bankerMargin": 6 }, "payout": 4 },
+        { "label": "Win by 5", "when": { "anyNatural": false, "bankerMargin": 5 }, "payout": 2 },
+        { "label": "Win by 4", "when": { "anyNatural": false, "bankerMargin": 4 }, "payout": 1 },
+        { "label": "Anything else", "when": {}, "payout": -1 }
+      ]
+    }
+  ]
+}

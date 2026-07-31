@@ -1,0 +1,56 @@
+{
+  "$comment": "EZ Baccarat. The commission is replaced by a single barred hand — banker wins with a three-card 7 push instead of paying — and that barred hand is then sold back to you as the Dragon 7 at 40 to 1.",
+  "bets": [
+    {
+      "id": "banker_ez",
+      "name": "Banker (EZ)",
+      "cjk": "莊",
+      "group": "main",
+      "slot": "banker",
+      "note": "No commission. Banker wins with a three-card total of 7 push instead — the hand the Dragon 7 is paid on.",
+      "published": 0.010179,
+      "tiers": [
+        {
+          "label": "Banker wins with three-card 7 — barred",
+          "when": { "winner": "banker", "bankerCards": 3, "bankerTotal": 7 },
+          "payout": 0
+        },
+        { "label": "Banker wins", "when": { "winner": "banker" }, "payout": 1 },
+        { "label": "Tie — push", "when": { "winner": "tie" }, "payout": 0 },
+        { "label": "Player wins", "when": {}, "payout": -1 }
+      ]
+    },
+    {
+      "id": "dragon7",
+      "name": "Dragon 7",
+      "cjk": "龍七",
+      "group": "side",
+      "note": "Banker wins with a three-card 7. About one hand in forty-four, and the only bet in this game a card counter can move.",
+      "published": 0.0761,
+      "tiers": [
+        {
+          "label": "Banker three-card 7",
+          "when": { "winner": "banker", "bankerCards": 3, "bankerTotal": 7 },
+          "payout": 40
+        },
+        { "label": "Anything else", "when": {}, "payout": -1 }
+      ]
+    },
+    {
+      "id": "panda8",
+      "name": "Panda 8",
+      "cjk": "熊貓八",
+      "group": "side",
+      "note": "Player wins with a three-card 8. Nearly half again as likely as the Dragon 7 and priced worse.",
+      "published": 0.1019,
+      "tiers": [
+        {
+          "label": "Player three-card 8",
+          "when": { "winner": "player", "playerCards": 3, "playerTotal": 8 },
+          "payout": 25
+        },
+        { "label": "Anything else", "when": {}, "payout": -1 }
+      ]
+    }
+  ]
+}

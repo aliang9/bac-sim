@@ -1,0 +1,108 @@
+/*
+ * Six colours, no gradients. The reference is a Macau high-limit salon and a
+ * Song-dynasty woodblock: near-black lacquer ground, oxblood felt, one cool
+ * tone, and a brass accent that is spent rather than spread around.
+ */
+:root {
+  --lacquer: #12100f;
+  --ink: #1f1d1b;
+  --oxblood: #6b1d1d;
+  --jade: #2c5f52;
+  --rice: #e8e1d3;
+  --brass: #a8834a;
+
+  /* Derived, all from the six. Nothing new enters the palette. */
+  --rule: color-mix(in srgb, var(--brass) 26%, transparent);
+  --rule-strong: color-mix(in srgb, var(--brass) 52%, transparent);
+  --dim: color-mix(in srgb, var(--rice) 46%, transparent);
+  --dimmer: color-mix(in srgb, var(--rice) 26%, transparent);
+  --faint: color-mix(in srgb, var(--rice) 10%, transparent);
+  --panel: color-mix(in srgb, var(--ink) 92%, var(--rice));
+  --felt: color-mix(in srgb, var(--oxblood) 34%, var(--lacquer));
+  --felt-edge: color-mix(in srgb, var(--oxblood) 62%, var(--lacquer));
+
+  --serif: 'Noto Serif TC', 'Songti TC', 'Source Han Serif TC', serif;
+  --body: 'Archivo', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* The bead plate is six rows tall and everything else inherits that rhythm. */
+  --cell: 22px;
+  --gap: 4px;
+  --row: 6;
+
+  --shell: min(1360px, 100% - 3rem);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --cell: 18px;
+    --shell: calc(100% - 1.75rem);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--lacquer);
+  color: var(--rice);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  font-feature-settings: 'kern' 1;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Tabular figures everywhere a number can change. Nothing shifts. */
+.num,
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+a {
+  color: var(--brass);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input[type='range'] {
+  accent-color: var(--brass);
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--lacquer);
+}
